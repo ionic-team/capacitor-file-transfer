@@ -1,6 +1,6 @@
 {
   "name": "@capacitor/file-transfer",
-  "version": "2.0.7",
+  "version": "3.0.0",
   "description": "The FileTransfer API provides mechanisms for downloading and uploading files.",
   "main": "./dist/plugin.cjs",
   "module": "./dist/plugin.mjs",
@@ -22,7 +22,8 @@
     "ios/Sources",
     "ios/Tests",
     "Package.swift",
-    "CapacitorFileTransfer.podspec"
+    "CapacitorFileTransfer.podspec",
+    "android/proguard-rules.pro"
   ],
   "author": "Ionic",
   "license": "MIT",
@@ -52,42 +53,32 @@
     "build": "npm run clean && npm run docgen && vite build",
     "clean": "rimraf ./dist",
     "watch": "tsc --watch",
-    "prepublishOnly": "npm run build",
-    "semantic-release": "semantic-release"
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "@capacitor/synapse": "^1.0.4"
   },
   "devDependencies": {
-    "@capacitor/android": "^8.0.0",
-    "@capacitor/core": "^8.0.0",
-    "@capacitor/docgen": "^0.3.0",
-    "@capacitor/ios": "^8.0.0",
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/docgen": "^0.3.1",
+    "@capacitor/ios": "^9.0.0",
     "@eslint/js": "^9.39.1",
+    "@ionic/eslint-config": "^0.5.0",
     "@ionic/swiftlint-config": "^2.0.0",
     "@rollup/wasm-node": "~4.53.3",
-    "@semantic-release/changelog": "^6.0.3",
-    "@semantic-release/exec": "^7.1.0",
-    "@semantic-release/git": "^10.0.1",
-    "@semantic-release/github": "^12.0.2",
-    "@semantic-release/npm": "^13.1.2",
-    "@typescript-eslint/eslint-plugin": "^8.48.0",
-    "@typescript-eslint/parser": "^8.48.0",
-    "eslint": "^9.39.1",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.5.4",
+    "eslint": "^10.0.0",
     "mustache": "^4.2.0",
     "prettier": "^3.6.2",
     "prettier-plugin-java": "^2.7.7",
     "rimraf": "^6.1.2",
-    "semantic-release": "^25.0.2",
     "swiftlint": "^2.0.0",
-    "typescript": "^5.9.3",
+    "typescript": "~5.9.3",
     "vite": "^7.2.4",
     "vite-plugin-dts": "^4.5.4"
   },
   "peerDependencies": {
-    "@capacitor/core": ">=8.0.0"
+    "@capacitor/core": ">=9.0.0"
   },
   "swiftlint": "@ionic/swiftlint-config",
   "overrides": {
