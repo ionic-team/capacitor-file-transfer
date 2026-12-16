@@ -141,7 +141,11 @@ export interface UploadFileOptions extends HttpOptions {
    */
   method?: string;
   /**
-   * URL parameters to append to the request.
+   * Parameters to send with the upload.
+   * On Android/iOS, in a multipart upload (not `chunkedMode`, no "Content-Type" header, method POST or PUT),
+   * they are sent as form fields next to the file and array values are joined with commas.
+   * In other uploads, Android appends them to the URL as query parameters and iOS does not send them.
+   * On web, they are sent both as query parameters and as form fields.
    * This `HttpParams` interface comes from `@capacitor/core`.
    * @since 1.0.0
    */
