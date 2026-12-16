@@ -1,3 +1,10 @@
+## [2.0.8](https://github.com/ionic-team/capacitor-file-transfer/compare/v2.0.7...v2.0.8) (2026-12-16)
+
+
+### Bug Fixes
+
+* send uploadFile params as multipart form fields ([#102](https://github.com/ionic-team/capacitor-file-transfer/issues/102)) ([ad99bb4](https://github.com/ionic-team/capacitor-file-transfer/commit/ad99bb4cd1e985058e7fae4fccb347f97aa0fe08))
+
 ## [2.0.7](https://github.com/ionic-team/capacitor-file-transfer/compare/v2.0.6...v2.0.7) (2026-11-27)
 
 
