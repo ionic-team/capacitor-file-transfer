@@ -36,7 +36,8 @@ public class FileTransferPlugin: CAPPlugin, CAPBridgedPlugin {
             try manager.downloadFile(
                 fromServerURL: prepData.serverURL,
                 toFileURL: prepData.fileURL,
-                withHttpOptions: prepData.httpOptions
+                withHttpOptions: prepData.httpOptions,
+                webView: webView
             ).sink(
                 receiveCompletion: handleCompletion(call: call, source: prepData.serverURL.absoluteString, target: prepData.fileURL.absoluteString),
                 receiveValue: handleReceiveValue(
@@ -71,7 +72,8 @@ public class FileTransferPlugin: CAPPlugin, CAPBridgedPlugin {
                 fromFileURL: prepData.fileURL,
                 toServerURL: prepData.serverURL,
                 withUploadOptions: uploadOptions,
-                andHttpOptions: prepData.httpOptions
+                andHttpOptions: prepData.httpOptions,
+                webView: webView
             ).sink(
                 receiveCompletion: handleCompletion(call: call, source: prepData.fileURL.absoluteString, target: prepData.serverURL.absoluteString),
                 receiveValue: handleReceiveValue(
