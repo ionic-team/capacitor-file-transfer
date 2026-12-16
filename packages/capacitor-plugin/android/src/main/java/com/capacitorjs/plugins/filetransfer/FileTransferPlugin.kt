@@ -222,7 +222,18 @@ class FileTransferPlugin : Plugin() {
         val mimeType = call.getString("mimeType")
         val fileKey = call.getString("fileKey") ?: "file"
         
-        val httpOptions = createHttpOptions(call, "POST")
+        val baseHttpOptions = createHttpOptions(call, "POST")
+
+        // When the upload is sent as multipart/form-data, `params` must be sent as form fields.
+        // The library stringifies `httpOptions.params` (arrays) in the multipart body, so pass them via `formParams`.
+        // Otherwise (chunked mode or custom Content-Type), keep them as URL query parameters.
+        val isMultipart = !chunkedMode &&
+            !baseHttpOptions.headers.containsKey("Content-Type") &&
+            (baseHttpOptions.method.equals("POST", ignoreCase = true) || baseHttpOptions.method.equals("PUT", ignoreCase = true))
+        val formParams = if (isMultipart && baseHttpOptions.params.isNotEmpty()) {
+            baseHttpOptions.params.mapValues { (_, values) -> values.joinToString(",") }
+        } else null
+        val httpOptions = if (isMultipart) baseHttpOptions.copy(params = emptyMap()) else baseHttpOptions
 
         val options = IONFLTRUploadOptions(
             url = url,
@@ -230,6 +241,7 @@ class FileTransferPlugin : Plugin() {
             chunkedMode = chunkedMode,
             mimeType = mimeType,
             fileKey = fileKey,
+            formParams = formParams,
             httpOptions = httpOptions
         )
 
