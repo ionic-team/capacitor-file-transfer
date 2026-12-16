@@ -1,8 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
   "release-type": "node",
-  "prerelease-type": "alpha",
-  "prerelease": true,
+  "prerelease": false,
   "packages": {
     "packages/capacitor-plugin": {
       "package-name": "@capacitor/file-transfer",
