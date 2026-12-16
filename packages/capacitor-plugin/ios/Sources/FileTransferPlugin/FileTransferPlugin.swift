@@ -64,7 +64,8 @@ public class FileTransferPlugin: CAPPlugin, CAPBridgedPlugin {
             let uploadOptions = IONFLTRUploadOptions(
                 chunkedMode: chunkedMode,
                 mimeType: mimeType,
-                fileKey: fileKey
+                fileKey: fileKey,
+                formParams: prepData.formParams
             )
 
             try manager.uploadFile(
@@ -93,6 +94,8 @@ public class FileTransferPlugin: CAPPlugin, CAPBridgedPlugin {
         let fileURL: URL
         let shouldTrackProgress: Bool
         let httpOptions: IONFLTRHttpOptions
+        /// Multipart form fields for uploads (nil for downloads).
+        let formParams: [String: String]?
     }
 
     /// Validates parameters from the call and prepares transfer-related data.
@@ -123,9 +126,14 @@ public class FileTransferPlugin: CAPPlugin, CAPBridgedPlugin {
         let headers = call.getObject("headers") ?? JSObject()
         let params = call.getObject("params") ?? JSObject()
 
+        let extractedParams = extractParams(from: params)
+
+        // For uploads, `params` must be sent as multipart form fields (via `formParams`), matching web.
+        // Passing them as `httpOptions.params` would urlencode them into a body that the library
+        // later overwrites with the multipart body, silently dropping them.
         let httpOptions = IONFLTRHttpOptions(
             method: call.getString("method") ?? defaultHTTPMethod(for: action),
-            params: extractParams(from: params),
+            params: action == .upload ? [:] : extractedParams,
             headers: extractHeaders(from: headers),
             timeout: call.getInt("connectTimeout", call.getInt("readTimeout", 60000)) / 1000, // Timeouts in iOS are in seconds. So read the value in millis and divide by 1000
             disableRedirects: call.getBool("disableRedirects", false),
@@ -136,8 +144,15 @@ public class FileTransferPlugin: CAPPlugin, CAPBridgedPlugin {
             serverURL: serverURL,
             fileURL: fileURL,
             shouldTrackProgress: shouldTrackProgress,
-            httpOptions: httpOptions
+            httpOptions: httpOptions,
+            formParams: action == .upload ? toFormParams(extractedParams) : nil
         )
+    }
+
+    /// Flattens multi-value params into single string values (comma-joined) as required by `IONFLTRUploadOptions.formParams`.
+    private func toFormParams(_ params: [String: [String]]) -> [String: String]? {
+        guard !params.isEmpty else { return nil }
+        return params.mapValues { $0.joined(separator: ",") }
     }
 
     /// Provides the default HTTP method for the given action.
