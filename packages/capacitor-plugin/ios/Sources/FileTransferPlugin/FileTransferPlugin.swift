@@ -33,12 +33,21 @@ public class FileTransferPlugin: CAPPlugin, CAPBridgedPlugin {
         do {
             let prepData = try validateAndPrepare(call: call, action: .download)
 
-            try manager.downloadFile(
+            #if IONFILETRANSFERLIB_WEBVIEW_COOKIES
+            let publisher = try manager.downloadFile(
                 fromServerURL: prepData.serverURL,
                 toFileURL: prepData.fileURL,
                 withHttpOptions: prepData.httpOptions,
                 webView: webView
-            ).sink(
+            )
+            #else
+            let publisher = try manager.downloadFile(
+                fromServerURL: prepData.serverURL,
+                toFileURL: prepData.fileURL,
+                withHttpOptions: prepData.httpOptions
+            )
+            #endif
+            publisher.sink(
                 receiveCompletion: handleCompletion(call: call, source: prepData.serverURL.absoluteString, target: prepData.fileURL.absoluteString),
                 receiveValue: handleReceiveValue(
                     call: call,
@@ -69,13 +78,23 @@ public class FileTransferPlugin: CAPPlugin, CAPBridgedPlugin {
                 formParams: prepData.formParams
             )
 
-            try manager.uploadFile(
+            #if IONFILETRANSFERLIB_WEBVIEW_COOKIES
+            let publisher = try manager.uploadFile(
                 fromFileURL: prepData.fileURL,
                 toServerURL: prepData.serverURL,
                 withUploadOptions: uploadOptions,
                 andHttpOptions: prepData.httpOptions,
                 webView: webView
-            ).sink(
+            )
+            #else
+            let publisher = try manager.uploadFile(
+                fromFileURL: prepData.fileURL,
+                toServerURL: prepData.serverURL,
+                withUploadOptions: uploadOptions,
+                andHttpOptions: prepData.httpOptions
+            )
+            #endif
+            publisher.sink(
                 receiveCompletion: handleCompletion(call: call, source: prepData.fileURL.absoluteString, target: prepData.serverURL.absoluteString),
                 receiveValue: handleReceiveValue(
                     call: call,

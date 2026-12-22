@@ -9,6 +9,10 @@ npm install @capacitor/file-transfer
 npx cap sync
 ```
 
+### CocoaPods
+
+On iOS, sending the web view's cookies with uploads and downloads is only available when the iOS project uses Swift Package Manager. Its native library (`IONFileTransferLib` 2.1.0 or later) is not published to CocoaPods, because the CocoaPods trunk is read-only. Projects that use CocoaPods keep building: the plugin uses `IONFileTransferLib` 2.0.0, and transfers don't send the web view's cookies, as before.
+
 ## Example
 
 ### Download
